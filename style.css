@@ -7,69 +7,100 @@ body{
     background-color: rgb(123, 115, 201);
 }
 
-
-
+/* =========================
+   CALCULATOR MAIN BOX
+   - PC width set
+   - mobile responsive max-width
+========================= */
 #calculetor{
-    font-family: Arial,  sans-serif;
-    background-color: black ;
+    font-family: Arial, sans-serif;
+    background-color: black;
     border-radius: 15px;
-    max-width: 500px;
-    overflow: hidder;
 
+    width: 350px;        /* ✅ PC default width added */
+    max-width: 90%;      /* ✅ mobile friendly resize */
 
+    overflow: hidden;    /* ❌ fixed typo (hidder → hidden) */
 }
 
+/* =========================
+   DISPLAY SCREEN
+   - text alignment fixed
+   - responsive font size
+========================= */
 #display{
-    width: 92%;
-    padding: 20px;
-    font-size: 5rem;
-    text-align: left;
-    border:none;
-    background-color:hsl(0, 0%, 40%);
-    border-radius: 7px;
-
+    width: 100%;         /* ✅ full width fix */
+    padding: 15px;
+    font-size: 2.5rem;   /* 🔁 reduced from 5rem (mobile friendly) */
+    text-align: right;   /* 🔁 better calculator look */
+    border: none;
+    background-color: hsl(0, 0%, 40%);
+    box-sizing: border-box; /* ✅ prevent overflow */
 }
 
-
+/* =========================
+   BUTTON GRID
+   - responsive layout using grid
+========================= */
 #key{
-    display:grid;
-    grid-template-columns: repeat(4,1fr);
-    gap:10px;
-    padding:25px;
-    
-    
-
-
-
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 15px;
 }
 
+/* =========================
+   BUTTON STYLE (PC DEFAULT)
+   - removed fixed px size
+   - used aspect-ratio for square buttons
+========================= */
 button{
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
+    width: 100%;              /* 🔁 remove 100px fixed size */
+    aspect-ratio: 1;          /* ✅ perfect circle/square */
+    border-radius: 50%;
     border: none;
     background-color: hsl(0, 0%, 30%);
     color: white;
-    font-size: 3rem;
+    font-size: 1.5rem;
     font-weight: bold;
-    cursor:pointer;
+    cursor: pointer;
 }
+
+/* hover effect */
 button:hover{
-    background-color:lightblue;
+    background-color: lightblue;
 }
 
+/* active click effect */
 button:active{
-    background-color:hsl(0, 0%, 30%);
-
+    background-color: hsl(0, 0%, 30%);
 }
 
+/* operator buttons */
 .how-i{
-    background-color:orange;
+    background-color: orange;
+}
+.how-i:hover{
+    background-color: red;
 }
 
-.how-i:hover{
-    background-color:red;
-}
-.how-i:active{
-    background-color:hsl(0, 0%, 30%);
+/* =========================
+   MOBILE STYLE (RESPONSIVE)
+   - max width 600px
+   - font + size adjust
+========================= */
+@media (max-width: 600px){
+
+    #calculetor{
+        width: 95%;   /* 🔁 full mobile width */
+    }
+
+    #display{
+        font-size: 2rem; /* 🔁 smaller text for mobile */
+        padding: 12px;
+    }
+
+    button{
+        font-size: 1.2rem; /* 🔁 smaller button text */
+    }
 }
